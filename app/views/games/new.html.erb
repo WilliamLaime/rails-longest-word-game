@@ -1,0 +1,17 @@
+<h1>Page New</h1>
+<%# class="bg-primary text-white p-3 %>
+<div class="d-flex">
+  <% @letters.each do |letter| %>
+    <div class="bg-primary-subtle text-white p-3 m-1"><%= letter %></div>
+  <% end %>
+</div>
+
+<br>
+<form action="score" method="post" data-turbo="false">
+  <!-- ... -->
+  <%= hidden_field_tag 'letters', @letters %>
+  <label for="score" class="form-label">What is the longest word you can find ?</label>
+  <input type="text" id="game" name="score" autocomplete="auto" class="form-control" >
+  <input type="submit" value="Play" class="btn btn-primary">
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+</form>
